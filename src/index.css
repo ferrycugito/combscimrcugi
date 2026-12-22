@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Hide print-only paper on interactive screen display */
+.print-paper {
+  display: none !important;
+}
+
+@media print {
+  /* When .print-paper is attached to document.body, hide #root completely */
+  body:has(.print-paper) #root {
+    display: none !important;
+  }
+
+  /* Reset html & body styling for unconstrained browser print pagination */
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Show portal print paper directly attached to document.body */
+  .print-paper {
+    display: block !important;
+    position: relative !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10mm 12mm !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  .print-paper * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  /* Hide screen interactive UI components during printing */
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+
+  /* Reset fixed overlay container positioning for standard non-portal multi-page printing */
+  .fixed,
+  .fixed.inset-0 {
+    position: static !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .max-h-\[92vh\],
+  .overflow-hidden,
+  .overflow-y-auto {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .max-w-5xl, .max-w-4xl, .max-w-2xl {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  .page-break-before {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .break-inside-avoid {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+

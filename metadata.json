@@ -1,0 +1,6 @@
+{
+  "name": "Mr Ferry's IGCSE Combined Science Class",
+  "description": "Comprehensive IGCSE Combined Science (0653) portal for Grade 9 & Grade 10 with lesson plans, topic summaries, past paper worksheets, interactive crosswords & word searches, teacher password-protected answer reveals (password: kenji04), printable mode, student submissions, and teacher dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
